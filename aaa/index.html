@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pronto - Premium Brand App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ede5de;
+      --bg-2: #f5efe9;
+      --surface: #fbf7f2;
+      --surface-2: #f1ebe5;
+      --surface-3: #ffffff;
+      --text: #020302;
+      --text-muted: #5f625d;
+      --text-faint: #8f938d;
+      --line: #d9d0c8;
+      --accent-green: #73866d;
+      --accent-violet: #44418e;
+      --accent-lilac: #8778a4;
+      --accent-gray: #a4aca9;
+      --success: #5d8b57;
+      --warning: #d59a30;
+      --danger: #c35b4d;
+      --radius-sm: 14px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-xl: 30px;
+      --radius-pill: 999px;
+      --shadow-1: 0 10px 24px rgba(2, 3, 2, 0.05);
+      --shadow-2: 0 20px 60px rgba(68, 65, 142, 0.12);
+      --shadow-3: 0 30px 80px rgba(2, 3, 2, 0.14);
+      --transition: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      --phone-width: min(100vw, 440px);
+    }
+    *,:before,:after{box-sizing:border-box;margin:0;padding:0}
+    html{-webkit-text-size-adjust:none;text-size-adjust:none;scroll-behavior:smooth}
+    body{
+      min-height:100dvh;
+      background:
+        radial-gradient(circle at top left, rgba(135,120,164,.14), transparent 26%),
+        radial-gradient(circle at bottom right, rgba(115,134,109,.16), transparent 32%),
+        linear-gradient(180deg, #f7f2ed 0%, #ebe2d9 100%);
+      color:var(--text);
+      font-family:'Fira Code', monospace;
+      display:grid;
+      place-items:center;
+      padding:18px;
+    }
+    button,input,textarea,select{font:inherit;color:inherit}
+    button{border:none;background:none;cursor:pointer}
+    input,textarea,select{outline:none}
+    svg{display:block}
+    .device{width:var(--phone-width);height:min(920px, calc(100dvh - 24px));background:linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.52));border:1px solid rgba(2,3,2,.08);border-radius:36px;box-shadow:var(--shadow-3), inset 0 1px 0 rgba(255,255,255,.6);overflow:hidden;position:relative;backdrop-filter:blur(18px)}
+    .device::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:120px;height:24px;border-radius:999px;background:rgba(2,3,2,.88);z-index:50;opacity:.9}
+    .screen{display:none;height:100%}
+    .screen.active{display:block}
+    .view{display:none;height:100%}
+    .view.active{display:flex;flex-direction:column}
+    .brand-font{font-family:'Space Grotesk','Fira Code',sans-serif}
+    .center-page{height:100%;display:flex;align-items:center;justify-content:center;padding:30px;padding-top:72px;background:linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,.18))}
+    .auth-shell,.role-shell{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center}
+    .brand-mark{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .logo-badge{width:54px;height:54px;border-radius:18px;background:linear-gradient(145deg, var(--accent-violet), #5e5ab2);display:grid;place-items:center;color:#fff;box-shadow:var(--shadow-2)}
+    .brand-name{font-size:42px;font-weight:700;letter-spacing:-.04em;color:var(--accent-violet)}
+    .role-intro,.auth-intro{font-size:14px;color:var(--text-muted);max-width:31ch;line-height:1.7;margin-bottom:28px}
+    .auth-card,.role-card,.card{background:rgba(255,255,255,.7);border:1px solid rgba(2,3,2,.07);box-shadow:var(--shadow-1);backdrop-filter:blur(12px)}
+    .auth-card{width:100%;padding:24px;border-radius:28px;text-align:left}
+    .auth-title{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;letter-spacing:-.05em;margin-bottom:8px}
+    .auth-subtitle{font-size:13px;line-height:1.65;color:var(--text-muted);margin-bottom:20px}
+    .field{margin-bottom:14px}
+    .field label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--text-faint);margin-bottom:8px}
+    .input,.select,.textarea{width:100%;background:rgba(255,255,255,.8);border:1px solid rgba(2,3,2,.08);border-radius:16px;padding:15px 16px;font-size:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+    .textarea{min-height:108px;resize:none}
+    .input:focus,.select:focus,.textarea:focus{border-color:rgba(68,65,142,.35);box-shadow:0 0 0 4px rgba(68,65,142,.08)}
+    .auth-actions{display:grid;gap:12px;margin-top:10px}
+    .ghost-btn{background:rgba(255,255,255,.56);color:var(--text);border:1px solid rgba(2,3,2,.08)}
+    .role-grid{display:grid;gap:18px;width:100%}
+    .role-card{position:relative;overflow:hidden;border-radius:28px;padding:1px;background:linear-gradient(145deg, rgba(255,255,255,.8), rgba(115,134,109,.22));box-shadow:var(--shadow-2);transition:transform var(--transition), box-shadow var(--transition)}
+    .role-inner{border-radius:27px;padding:28px 24px;min-height:188px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+    .role-card.client .role-inner{background:linear-gradient(165deg, #5e5ab2 0%, var(--accent-violet) 55%, #2f315d 100%);color:#fff}
+    .role-card.helper .role-inner{background:linear-gradient(165deg, #88a081 0%, var(--accent-green) 55%, #55614d 100%);color:#fff}
+    .role-card:active{transform:scale(.98)}
+    .role-title{font-family:'Space Grotesk',sans-serif;font-size:23px;font-weight:700;margin-top:16px;letter-spacing:-.03em}
+    .role-desc{font-size:13px;line-height:1.65;opacity:.9;margin-top:10px;max-width:28ch}
+    .app-shell{height:100%;display:grid;grid-template-rows:1fr 92px;background:linear-gradient(180deg, rgba(255,255,255,.25), transparent 12%), var(--bg)}
+    .content{overflow:auto;padding:0 20px 24px;overscroll-behavior:contain}
+    .header{margin-top:78px;margin-bottom:26px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--text-faint);margin-bottom:12px}
+    .dot{width:8px;height:8px;border-radius:999px;background:var(--accent-green);box-shadow:0 0 0 4px rgba(115,134,109,.13)}
+    .title{font-family:'Space Grotesk',sans-serif;font-size:31px;line-height:1.05;font-weight:700;letter-spacing:-.05em}
+    .hero-card{padding:28px;border-radius:28px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
+    .hero-card::after{content:"";position:absolute;inset:auto -20px -25px auto;width:140px;height:140px;border-radius:999px;background:radial-gradient(circle, rgba(135,120,164,.16), transparent 70%)}
+    .hero-title{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;letter-spacing:-.04em;margin-bottom:20px}
+    .action-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 18px;border-radius:22px;font-weight:700;transition:transform var(--transition), box-shadow var(--transition), filter var(--transition);position:relative;overflow:hidden;line-height:1}
+    .action-btn:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg, transparent, rgba(255,255,255,.18), transparent);transform:translateX(-120%);transition:transform 600ms ease}
+    .action-btn:hover:before{transform:translateX(120%)}
+    .action-btn:active{transform:scale(.985)}
+    .accent-btn{background:linear-gradient(145deg, var(--accent-violet), #5f5ab8);color:#fff;box-shadow:0 16px 34px rgba(68,65,142,.24)}
+    .dark-btn{background:#111;color:#fff;box-shadow:0 12px 26px rgba(2,3,2,.18)}
+    .success-btn{background:linear-gradient(145deg, #7a9474, var(--accent-green));color:#fff;box-shadow:0 16px 34px rgba(115,134,109,.26)}
+    .helper-match-card,.offer-card{padding:20px;border-radius:24px;margin-bottom:14px}
+    .helper-match-card{background:linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.72));border:1px solid rgba(68,65,142,.09);box-shadow:var(--shadow-2)}
+    .recommend-title{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;letter-spacing:-.04em;margin-bottom:8px}
+    .recommend-copy{font-size:13px;line-height:1.65;color:var(--text-muted);margin-bottom:16px}
+    .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+    .kpi{background:rgba(241,235,229,.72);border-radius:16px;padding:12px;border:1px solid rgba(2,3,2,.05)}
+    .kpi-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--text-faint);margin-bottom:4px}
+    .kpi-value{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700}
+    .chip-row{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{padding:6px 11px;border-radius:999px;background:rgba(164,172,169,.16);border:1px solid rgba(164,172,169,.22);font-size:11px}
+    .offer-title{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;letter-spacing:-.03em}
+    .price{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:var(--success)}
+    .meta{margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--text-muted);font-size:13px}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .tag{padding:6px 11px;border-radius:999px;background:rgba(164,172,169,.16);border:1px solid rgba(164,172,169,.22);font-size:11px}
+    .profile-intro{font-size:14px;line-height:1.7;color:var(--text-muted);margin-bottom:18px}
+    .equip-card{padding:8px 18px;border-radius:24px}
+    .equip-row{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid rgba(2,3,2,.06);gap:14px}
+    .equip-row:last-child{border-bottom:none}
+    .equip-label{font-size:14px;font-weight:600;margin-left:14px;line-height:1.4}
+    .switch{position:relative;width:54px;height:32px;flex:none}
+    .switch input{appearance:none;-webkit-appearance:none;width:100%;height:100%;background:#d8d1c9;border-radius:999px;transition:background var(--transition)}
+    .switch input:checked{background:var(--accent-green)}
+    .switch:after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.14);transition:transform var(--transition);pointer-events:none}
+    .switch:has(input:checked):after{transform:translateX(22px)}
+    .tabbar{height:92px;background:rgba(255,255,255,.9);border-top:1px solid rgba(2,3,2,.06);display:flex;justify-content:space-around;align-items:center;padding:0 12px 8px;backdrop-filter:blur(18px);position:relative;z-index:5}
+    .tab-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:72px;color:var(--text-faint);font-size:10px;font-weight:500}.tab-item svg{flex:none;display:block;margin:0 auto}
+    .tab-item.active{color:var(--accent-violet)}
+    .switch-role{margin-top:-28px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:72px}
+    .switch-role-bubble{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg, #fff, #eee7df);border:3px solid #fff;box-shadow:0 10px 24px rgba(2,3,2,.1)}
+    .placeholder-card{min-height:220px;border-radius:28px;display:grid;place-items:center;text-align:center;padding:24px}
+    .placeholder-card p{color:var(--text-muted)}
+    .modal{position:absolute;inset:0;display:none;align-items:flex-end;justify-content:center;background:rgba(2,3,2,.24);backdrop-filter:blur(8px);z-index:30}
+    .modal.open{display:flex}
+    .sheet{width:100%;height:100%;background:linear-gradient(180deg, rgba(255,255,255,.44), rgba(255,255,255,.18)), var(--bg);display:flex;flex-direction:column;animation:slideUp .3s cubic-bezier(.16,1,.3,1)}
+    @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+    .sheet-head{display:flex;justify-content:space-between;align-items:center;padding:26px 20px 16px}
+    .sheet-step{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;letter-spacing:-.04em}
+    .close-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.7);border:1px solid rgba(2,3,2,.06)}
+    .sheet-body{flex:1;min-height:0}
+    .step-screen{height:100%}
+    .scroll-area{height:100%;overflow:auto;padding:0 20px 24px}
+    .step-title{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;letter-spacing:-.05em;margin-bottom:16px}
+    .step-sub{font-size:13px;line-height:1.65;color:var(--text-muted);margin-bottom:18px}
+    .field-grid{display:grid;gap:14px}
+    .section-card{padding:18px;border-radius:24px;margin-bottom:16px}
+    .section-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;margin-bottom:14px}
+    .item-list{display:grid;gap:12px}
+    .item-row{display:grid;grid-template-columns:1.4fr .8fr .8fr .8fr auto;gap:8px;align-items:center}
+    .item-remove{width:42px;height:42px;border-radius:14px;background:rgba(195,91,77,.08);color:var(--danger);display:grid;place-items:center;border:1px solid rgba(195,91,77,.12)}
+    .add-item-btn{margin-top:10px;background:rgba(68,65,142,.08);color:var(--accent-violet);border:1px dashed rgba(68,65,142,.28);padding:14px 16px;border-radius:18px;width:100%;font-weight:700}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .select{appearance:none;background-image:linear-gradient(45deg,transparent 50%, var(--text) 50%),linear-gradient(135deg,var(--text) 50%, transparent 50%);background-position:calc(100% - 18px) calc(50% - 3px),calc(100% - 12px) calc(50% - 3px);background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:38px}
+    .info-grid{display:grid;gap:18px}
+    .map-card,.receipt-box{border-radius:24px;padding:18px}
+    .map-point{display:flex;align-items:center}
+    .map-line{height:34px;width:2px;background:rgba(2,3,2,.18);margin-left:11px;margin-block:7px}
+    .map-label{margin-left:12px;font-weight:700;flex:1;line-height:1.5;font-size:13px;word-break:break-word}
+    .map-preview{height:120px;margin-top:14px;border-radius:18px;border:1px dashed rgba(68,65,142,.36);display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(180deg, rgba(68,65,142,.08), rgba(115,134,109,.06));text-align:center;padding:16px}
+    .map-preview span{color:var(--accent-violet);font-weight:700;font-size:13px;margin-top:8px}
+    .receipt-title{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;margin-bottom:14px}
+    .receipt-row{display:flex;justify-content:space-between;gap:14px;margin-bottom:11px;font-size:14px}
+    .receipt-row strong{font-family:'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums lining-nums;text-align:right}
+    .divider{height:1px;background:rgba(2,3,2,.08);margin:16px 0}
+    .total-label{font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:700}
+    .total-price{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;color:var(--success)}
+    .toast{position:absolute;left:50%;bottom:108px;transform:translateX(-50%) translateY(20px);background:#111;color:#fff;padding:14px 18px;border-radius:16px;box-shadow:var(--shadow-2);font-weight:700;font-size:13px;opacity:0;pointer-events:none;transition:opacity var(--transition), transform var(--transition);z-index:40;text-align:center;max-width:85%}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    @media (max-width:520px){body{padding:0}.device{width:100vw;height:100dvh;border-radius:0;border:none;box-shadow:none}.device:before{display:none}.item-row{grid-template-columns:1fr 1fr;}.item-row .item-remove{grid-column:span 2}}
+    @media (prefers-reduced-motion: reduce){*,*:before,*:after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
+  
+    @keyframes fadeSlideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+    .publish-appear{animation:fadeSlideUp .38s cubic-bezier(.16,1,.3,1) both}
+    .chip{cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+    .chip.active{background:rgba(68,65,142,.18);border-color:rgba(68,65,142,.4);color:var(--accent-violet);font-weight:700}
+    @keyframes missionPop{0%{transform:scale(1)}35%{transform:scale(1.04)}100%{transform:scale(1)}}
+    .mission-done{animation:missionPop .4s ease;border:1.5px solid rgba(115,134,109,.35) !important;background:linear-gradient(145deg,rgba(115,134,109,.1),rgba(115,134,109,.04)) !important}
+    .mission-check-row{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--success);font-weight:700;font-size:14px;margin-top:12px;padding:12px 18px;border-radius:18px;background:rgba(115,134,109,.1);width:100%}
+  </style>
+</head>
+<body>
+  <div class="device">
+    <section class="screen active" id="authScreen">
+      <div class="center-page">
+        <div class="auth-shell">
+          <div class="brand-mark">
+            <div class="logo-badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"></path><path d="M6 10v10h12V10"></path><path d="M10 20v-4h4v4"></path></svg>
+            </div>
+            <div class="brand-name brand-font">Pronto</div>
+          </div>
+          <p class="auth-intro">Identité mobile sobre, palette beige/noir avec accents vert et violet, typographie digitale claire et univers rassurant, comme indiqué dans la charte.</p>
+          <div class="auth-card">
+            <div class="auth-title">Se connecter</div>
+            <div class="auth-subtitle">Accédez à votre espace, créez un compte ou continuez en invité pour tester l’expérience.</div>
+            <div class="field"><label for="email">Email</label><input id="email" class="input" type="email" placeholder="prenom@exemple.com"></div>
+            <div class="field"><label for="password">Mot de passe</label><input id="password" class="input" type="password" placeholder="••••••••"></div>
+            <div class="auth-actions">
+              <button class="action-btn accent-btn bounce" id="loginBtn" type="button">Se connecter</button>
+              <button class="action-btn ghost-btn bounce" id="signupBtn" type="button">Créer un compte</button>
+              <button class="action-btn dark-btn bounce" id="guestBtn" type="button">Se connecter en tant qu’invité</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="roleScreen">
+      <div class="center-page">
+        <div class="role-shell">
+          <div class="brand-mark">
+            <div class="logo-badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"></path><path d="M6 10v10h12V10"></path><path d="M10 20v-4h4v4"></path></svg>
+            </div>
+            <div class="brand-name brand-font">Pronto</div>
+          </div>
+          <p class="role-intro">Le logotype a été pensé pour mobile et la marque doit rester lisible, distincte et naturelle dans un écosystème d’application.</p>
+          <div class="role-grid">
+            <button class="role-card client bounce" data-role="client" type="button">
+              <div class="role-inner">
+                <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>
+                <div class="role-title">J’ai besoin d’aide</div>
+                <div class="role-desc">Je déménage et je cherche des bras, un véhicule et une estimation claire.</div>
+              </div>
+            </button>
+            <button class="role-card helper bounce" data-role="helper" type="button">
+              <div class="role-inner">
+                <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <div class="role-title">Je veux aider</div>
+                <div class="role-desc">J’ai du temps, de l’énergie ou un véhicule à proposer pour des missions proches.</div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="mainScreen">
+      <div class="app-shell">
+        <main class="content">
+          <section class="view" id="clientHomeView">
+            <div class="header"><div class="eyebrow"><span class="dot"></span>client mode</div><h2 class="title">Mon Déménagement.</h2></div>
+            <div class="hero-card card">
+              <div class="hero-title">Prêt à bouger ?</div>
+              <button class="action-btn accent-btn bounce" id="scanIaBtn" type="button">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <span>Scanner avec l'IA</span>
+              </button>
+            </div>
+            
+            <div style="margin-top:16px" class="card section-card">
+                <div class="section-title">Publier une annonce</div>
+                <p class="step-sub" style="margin-bottom:14px">Décris rapidement ton besoin, indique ton nombre de meubles en texte libre et obtiens un devis instantané avant publication. </p>
+                <div class="field-grid">
+                    <div><label class="input-label" for="quickFurnitureCount">Nombre de meubles</label><input class="input" id="quickFurnitureCount" placeholder="Ex: 8"></div>
+                    <div><label class="input-label" for="quickRequestText">Décris ton besoin</label><textarea class="textarea" id="quickRequestText" placeholder="Ex: 1 canapé, 1 lit, 1 frigo, 5 cartons, 3e étage sans ascenseur, besoin d'un camion..."></textarea></div>
+                    <button class="action-btn accent-btn bounce" id="quickEstimateBtn" type="button">Obtenir un devis instantané</button>
+                </div>
+            </div>
+            <div id="clientRecommendationArea" style="margin-top:16px"></div>
+          </section>
+
+          <section class="view" id="clientProfileView">
+            <div class="header"><div class="eyebrow"><span class="dot"></span>profil</div><h2 class="title">Profil client.</h2></div>
+            <div class="placeholder-card card"><p>Profil Client en cours...</p></div>
+          </section>
+
+          <section class="view" id="helperHomeView">
+            <div class="header"><div class="eyebrow"><span class="dot"></span>helper mode</div><h2 class="title">Missions dispo.</h2></div>
+            <div id="helperOffersList"></div>
+            <div style="height:100px"></div>
+          </section>
+
+          <section class="view" id="helperProfileView">
+            <div class="header"><div class="eyebrow"><span class="dot"></span>équipement</div><h2 class="title">Mon Équipement.</h2></div>
+            <p class="profile-intro">La charte typographique associe Codec Pro pour les titres et Fira Code en secondaire afin de garder une identité moderne et digitale. Ici, l’interface conserve cet esprit avec une hiérarchie plus premium et structurée.</p>
+            <div class="equip-card card" id="equipList"></div>
+          </section>
+        </main>
+        <nav class="tabbar" aria-label="Navigation principale">
+          <button class="tab-item" data-tab="home" type="button">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5L12 3Z"></path></svg>
+            <span>Accueil</span>
+          </button>
+          <button class="tab-item switch-role bounce" id="switchRoleBtn" type="button" aria-label="Changer de rôle">
+            <span class="switch-role-bubble"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 4-4 4 4"></path><path d="M7 3v14"></path><path d="m21 17-4 4-4-4"></path><path d="M17 21V7"></path></svg></span>
+          </button>
+          <button class="tab-item" data-tab="profile" type="button">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.418 0-8 2.239-8 5v1h16v-1c0-2.761-3.582-5-8-5Z"></path></svg>
+            <span>Profil</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <div class="modal" id="adModal" aria-hidden="true">
+      <div class="sheet">
+        <div class="sheet-head">
+          <div class="sheet-step" id="stepTitle">Étape 1/2</div>
+          <button class="close-btn" id="closeModalBtn" type="button" aria-label="Fermer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        </div>
+        <div class="sheet-body">
+          <section class="step-screen" id="step1">
+            <div class="scroll-area">
+              <h3 class="step-title">Déclarez vos meubles</h3>
+              <p class="step-sub">Au lieu d’ouvrir une étape “IA en développement”, l’évaluation commence directement avec la saisie manuelle de vos meubles, adresses et contraintes, puis le système calcule le volume, le prix et le besoin en helpers. </p>
+              <div class="section-card card">
+                <div class="section-title">Meubles à déménager</div>
+                <div class="item-list" id="itemList"></div>
+                <button class="add-item-btn bounce" id="addItemBtn" type="button">+ Ajouter un meuble</button>
+              </div>
+              <div class="section-card card">
+                <div class="section-title">Trajet & contraintes</div>
+                <div class="field-grid">
+                  <div><label class="field label input-label" for="startInput">Adresse de départ</label><input class="input" id="startInput" placeholder="Ex: 15 Rue de Paris, 75001"></div>
+                  <div><label class="field label input-label" for="endInput">Adresse d’arrivée</label><input class="input" id="endInput" placeholder="Ex: 8 Avenue Jean Jaurès, Lyon"></div>
+                  <div class="two-col">
+                    <div><label class="input-label" for="floorInput">Étage départ</label><input class="input" id="floorInput" placeholder="Ex: 3"></div>
+                    <div><label class="input-label" for="elevatorInput">Ascenseur</label><select class="select" id="elevatorInput"><option value="yes">Oui</option><option value="no">Non</option></select></div>
+                  </div>
+                  <div class="two-col">
+                    <div><label class="input-label" for="needTruckInput">Véhicule</label><select class="select" id="needTruckInput"><option value="auto">Automatique</option><option value="yes">Camion requis</option><option value="no">Pas nécessaire</option></select></div>
+                    <div><label class="input-label" for="fragileInput">Objets fragiles</label><select class="select" id="fragileInput"><option value="no">Non</option><option value="yes">Oui</option></select></div>
+                  </div>
+                  <div><label class="input-label" for="descInput">Description & contraintes</label><textarea class="textarea" id="descInput" placeholder="Ex: Frigo américain, escalier étroit, besoin de sangles..."></textarea></div>
+                </div>
+              </div>
+              <button class="action-btn dark-btn bounce" id="toStep2Btn" type="button"><span>Calculer mon évaluation</span></button>
+            </div>
+          </section>
+
+          <section class="step-screen" id="step2" hidden>
+            <div class="scroll-area">
+              <h3 class="step-title">Évaluation & matching</h3>
+              <p class="step-sub">Le moteur adapte ensuite la recherche de helpers selon les données saisies : volume, nombre de meubles, étage, ascenseur, fragilité et besoin éventuel de camion. </p>
+              <div class="info-grid">
+                <div class="map-card card">
+                  <div class="map-point"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#44418e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><div class="map-label" id="mapStart"></div></div>
+                  <div class="map-line"></div>
+                  <div class="map-point"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#73866d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h1l5 0"></path><path d="M4 4v16"></path><path d="M4 20h16"></path><path d="m10 4 8 3-8 3z"></path></svg><div class="map-label" id="mapEnd"></div></div>
+                  <div class="map-preview"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#44418e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-12"></path><path d="M11 6H5a2 2 0 0 0-2 2v8"></path><path d="M15 18h4a2 2 0 0 0 2-2V8"></path><path d="M3 18h18"></path></svg><span>Matching helpers intelligent prêt</span></div>
+                </div>
+                <div class="receipt-box card">
+                  <div class="receipt-title">Résumé du coût</div>
+                  <div class="receipt-row"><span>Volume estimé</span><strong id="summaryVolume">0 m³</strong></div>
+                  <div class="receipt-row"><span>Camion recommandé</span><strong id="summaryTruck">Camionnette</strong></div>
+                  <div class="receipt-row"><span>Helpers recommandés</span><strong id="summaryHelpers">2 personnes</strong></div>
+                  <div class="receipt-row"><span>Niveau de mission</span><strong id="summaryLevel">Standard</strong></div>
+                  <div class="divider"></div>
+                  <div class="receipt-row"><span class="total-label">Prix estimé</span><strong class="total-price" id="summaryPrice">0 €</strong></div>
+                </div>
+                <div class="helper-match-card" id="matchingCard"></div>
+              </div>
+              <button class="action-btn success-btn bounce" id="publishBtn" type="button" style="margin-top:28px"><span>Publier mon annonce</span></button>
+              <button class="action-btn ghost-btn bounce" id="backToMenuBtn" type="button" style="margin-top:12px">Revenir au menu</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    
+    <div class="modal" id="scanIaHeroPopup" aria-hidden="true" style="align-items: center; z-index: 60;">
+      <div style="background:var(--accent-violet); color:#fff; padding:24px; border-radius:28px; box-shadow:var(--shadow-2); width:85%; max-width:340px; text-align:left; animation:missionPop 0.4s ease;">
+        <strong style="font-family:'Space Grotesk', sans-serif; font-size:18px; display:block; margin-bottom:12px;">🚀 Scan IA à venir</strong>
+        <p style="font-size:14px; line-height:1.6; margin-bottom:12px; opacity:0.95;">Cette fonctionnalité arrive bientôt ! Elle vous permettra de scanner vos pièces pour lister vos meubles automatiquement en un clin d'œil.</p>
+        <p style="font-size:14px; line-height:1.6; margin-bottom:24px; color:#cdd0f0;"><em>Pour l'instant, utilisez la saisie manuelle juste en dessous 👇</em></p>
+        <button id="closeScanPopupBtn" class="action-btn bounce" type="button" style="background:rgba(255,255,255,0.18); color:white; border:none; width:100%;">J'ai compris</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast">Annonce publiée avec succès !</div>
+  </div>
+
+  <script>
+    const state = {
+      screen: 'auth',
+      role: null,
+      activeTab: 'home',
+      step: 1,
+      items: [
+        { name: 'Canapé 3 places', l: 2.1, w: 0.9, h: 0.8 },
+        { name: 'Carton standard', l: 0.6, w: 0.4, h: 0.4 }
+      ],
+      form: {
+        start: '', end: '', floor: '', elevator: 'yes', needTruck: 'auto', fragile: 'no', desc: ''
+      },
+      lastEstimate: null,
+      toastTimer: null
+    };
+
+    const els = {
+      authScreen: document.getElementById('authScreen'),
+      roleScreen: document.getElementById('roleScreen'),
+      mainScreen: document.getElementById('mainScreen'),
+      loginBtn: document.getElementById('loginBtn'),
+      signupBtn: document.getElementById('signupBtn'),
+      guestBtn: document.getElementById('guestBtn'),
+      roleButtons: Array.from(document.querySelectorAll('[data-role]')),
+      clientHomeView: document.getElementById('clientHomeView'),
+      clientProfileView: document.getElementById('clientProfileView'),
+      helperHomeView: document.getElementById('helperHomeView'),
+      helperProfileView: document.getElementById('helperProfileView'),
+      tabItems: Array.from(document.querySelectorAll('[data-tab]')),
+      switchRoleBtn: document.getElementById('switchRoleBtn'),
+      
+      scanIaBtn: document.getElementById('scanIaBtn'),
+      scanIaHeroPopup: document.getElementById('scanIaHeroPopup'),
+      closeScanPopupBtn: document.getElementById('closeScanPopupBtn'),
+
+      adModal: document.getElementById('adModal'),
+      closeModalBtn: document.getElementById('closeModalBtn'),
+      stepTitle: document.getElementById('stepTitle'),
+      step1: document.getElementById('step1'),
+      step2: document.getElementById('step2'),
+      itemList: document.getElementById('itemList'),
+      addItemBtn: document.getElementById('addItemBtn'),
+      startInput: document.getElementById('startInput'),
+      endInput: document.getElementById('endInput'),
+      floorInput: document.getElementById('floorInput'),
+      elevatorInput: document.getElementById('elevatorInput'),
+      needTruckInput: document.getElementById('needTruckInput'),
+      fragileInput: document.getElementById('fragileInput'),
+      descInput: document.getElementById('descInput'),
+      toStep2Btn: document.getElementById('toStep2Btn'),
+      mapStart: document.getElementById('mapStart'),
+      mapEnd: document.getElementById('mapEnd'),
+      summaryVolume: document.getElementById('summaryVolume'),
+      summaryTruck: document.getElementById('summaryTruck'),
+      summaryHelpers: document.getElementById('summaryHelpers'),
+      summaryLevel: document.getElementById('summaryLevel'),
+      summaryPrice: document.getElementById('summaryPrice'),
+      matchingCard: document.getElementById('matchingCard'),
+      publishBtn: document.getElementById('publishBtn'),
+      backToMenuBtn: document.getElementById('backToMenuBtn'),
+      quickFurnitureCount: document.getElementById('quickFurnitureCount'),
+      quickRequestText: document.getElementById('quickRequestText'),
+      quickEstimateBtn: document.getElementById('quickEstimateBtn'),
+      helperOffersList: document.getElementById('helperOffersList'),
+      equipList: document.getElementById('equipList'),
+      clientRecommendationArea: document.getElementById('clientRecommendationArea'),
+      toast: document.getElementById('toast')
+    };
+
+    const helperOffers = [
+      { id: 1, title: 'Déménagement Étudiant', distance: '2 km', vol: '12m³', price: '45€', tags: ['Sans ascenseur', 'Besoin de bras'] },
+      { id: 2, title: 'Canapé à monter', distance: '5 km', vol: '2m³', price: '20€', tags: ['Rapide', 'Utilitaire requis'] }
+    ];
+
+    const equip = { car: false, van: true, truck: false, stairs: false, straps: true };
+
+    function vibrateLight() { if (navigator.vibrate) navigator.vibrate(10); }
+    function attachBounce() {
+      document.querySelectorAll('.bounce').forEach((el) => {
+        el.addEventListener('pointerdown', () => { vibrateLight(); el.style.transform = 'scale(0.985)'; });
+        const reset = () => { el.style.transform = ''; };
+        el.addEventListener('pointerup', reset);
+        el.addEventListener('pointerleave', reset);
+        el.addEventListener('pointercancel', reset);
+      });
+    }
+
+    function showScreen(name) {
+      els.authScreen.classList.toggle('active', name === 'auth');
+      els.roleScreen.classList.toggle('active', name === 'role');
+      els.mainScreen.classList.toggle('active', name === 'main');
+      state.screen = name;
+    }
+
+    function enterApp() { showScreen('role'); }
+
+    function setRole(role) {
+      state.role = role;
+      state.activeTab = 'home';
+      showScreen('main');
+      renderMain();
+    }
+
+    function switchRole() {
+      closeModal();
+      state.role = null;
+      state.activeTab = 'home';
+      showScreen('role');
+    }
+
+    function renderMain() {
+      [els.clientHomeView, els.clientProfileView, els.helperHomeView, els.helperProfileView].forEach(v => v.classList.remove('active'));
+      els.tabItems.forEach((item) => { item.classList.toggle('active', item.dataset.tab === state.activeTab); item.style.alignItems = 'center'; item.style.justifyContent = 'center'; });
+      if (state.role === 'client' && state.activeTab === 'home') els.clientHomeView.classList.add('active');
+      if (state.role === 'client' && state.activeTab === 'profile') els.clientProfileView.classList.add('active');
+      if (state.role === 'helper' && state.activeTab === 'home') els.helperHomeView.classList.add('active');
+      if (state.role === 'helper' && state.activeTab === 'profile') els.helperProfileView.classList.add('active');
+      renderClientRecommendationPreview();
+    }
+
+    function renderItems() {
+      els.itemList.innerHTML = state.items.map((item, index) => `
+        <div class="item-row">
+          <input class="input" data-item="name" data-index="${index}" value="${item.name}">
+          <input class="input" data-item="l" data-index="${index}" inputmode="decimal" value="${item.l}">
+          <input class="input" data-item="w" data-index="${index}" inputmode="decimal" value="${item.w}">
+          <input class="input" data-item="h" data-index="${index}" inputmode="decimal" value="${item.h}">
+          <button class="item-remove bounce" data-remove="${index}" type="button">✕</button>
+        </div>
+      `).join('');
+      els.itemList.querySelectorAll('[data-item]').forEach((input) => {
+        input.addEventListener('input', () => {
+          const idx = Number(input.dataset.index);
+          const key = input.dataset.item;
+          state.items[idx][key] = key === 'name' ? input.value : parseFloat(input.value || '0');
+        });
+      });
+      els.itemList.querySelectorAll('[data-remove]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (state.items.length > 1) {
+            state.items.splice(Number(btn.dataset.remove), 1);
+            renderItems();
+          }
+        });
+      });
+      attachBounce();
+    }
+
+    function addItem() {
+      state.items.push({ name: 'Nouveau meuble', l: 1, w: 1, h: 1 });
+      renderItems();
+    }
+
+    function renderOffers() {
+      els.helperOffersList.innerHTML = helperOffers.map((offer) => `
+        <article class="offer-card card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="offer-title">${offer.title}</div>
+            <div class="price">${offer.price}</div>
+          </div>
+          <div class="meta"><span>À ${offer.distance} • Volume : ${offer.vol}</span></div>
+          <div class="tags">${offer.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}</div>
+          <button class="action-btn dark-btn bounce" type="button" style="margin-top:16px" onclick="(function(btn){const card=btn.closest('article');if(card.classList.contains('mission-done'))return;card.classList.add('mission-done');btn.disabled=true;btn.style.opacity='0.5';const chk=document.createElement('div');chk.className='mission-check-row';chk.innerHTML='<svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><path d=&quot;M20 6 9 17l-5-5&quot;/></svg> Mission acceptée !';card.appendChild(chk);if(window.showToast)showToast('Mission acceptée 🎉');})(this)">Accepter la mission</button>
+        </article>
+      `).join('');
+      attachBounce();
+    }
+
+    function renderEquip() {
+      const items = [
+        { key: 'car', label: 'Voiture simple' },
+        { key: 'van', label: 'Camionnette (3-6m³)' },
+        { key: 'truck', label: 'Grand Camion (12m³+)' },
+        { key: 'stairs', label: 'Diable / Chariot' },
+        { key: 'straps', label: 'Sangles de levage' }
+      ];
+      els.equipList.innerHTML = items.map((item) => `
+        <label class="equip-row"><span class="equip-label" style="margin-left:0">${item.label}</span><span class="switch"><input type="checkbox" data-equip="${item.key}" ${equip[item.key] ? 'checked' : ''}></span></label>
+      `).join('');
+      els.equipList.querySelectorAll('[data-equip]').forEach((input) => {
+        input.addEventListener('change', () => { equip[input.dataset.equip] = input.checked; });
+      });
+    }
+
+    function totalVolume() {
+      return state.items.reduce((sum, item) => sum + ((Number(item.l)||0) * (Number(item.w)||0) * (Number(item.h)||0)), 0);
+    }
+
+    function computeEstimate() {
+      const volume = Number(totalVolume().toFixed(2));
+      const floor = Number(state.form.floor || 0);
+      const noElevator = state.form.elevator === 'no';
+      const fragile = state.form.fragile === 'yes';
+      const manualTruck = state.form.needTruck;
+      const itemCount = state.items.length;
+
+      let truck = volume > 10 ? 'Camion 12m³+' : 'Camionnette';
+      if (manualTruck === 'yes') truck = 'Camion 12m³+';
+      if (manualTruck === 'no') truck = 'Pas de camion dédié';
+
+      let helpers = 2;
+      if (volume > 15 || itemCount >= 5) helpers = 3;
+      if (volume > 25) helpers = 4;
+      if (noElevator && floor >= 3) helpers += 1;
+      if (manualTruck === 'no') helpers = Math.max(1, helpers - 1);
+
+      let level = 'Standard';
+      if (fragile || noElevator || volume > 15) level = 'Sensible';
+      if ((fragile && noElevator) || volume > 25) level = 'Complexe';
+
+      const base = 40 + volume * 15;
+      const stairs = noElevator ? floor * 8 : 0;
+      const extraFragile = fragile ? 25 : 0;
+      const extraHelpers = Math.max(0, helpers - 2) * 18;
+      const total = Math.round(base + stairs + extraFragile + extraHelpers);
+
+      const tags = [];
+      if (truck !== 'Pas de camion dédié') tags.push('helper avec véhicule');
+      if (fragile) tags.push('helper soigneux');
+      if (noElevator) tags.push('bon physique');
+      if (state.form.desc.toLowerCase().includes('frigo')) tags.push('sangles recommandées');
+      if (itemCount >= 4) tags.push('expérience déménagement');
+
+      return { volume, truck, helpers, level, total, tags };
+    }
+
+    function renderClientRecommendationPreview() {
+      if (!state.lastEstimate || state.role !== 'client') {
+        els.clientRecommendationArea.innerHTML = '';
+        return;
+      }
+      const e = state.lastEstimate;
+      els.clientRecommendationArea.innerHTML = `
+        <div class="helper-match-card">
+          <div class="recommend-title">Dernière recommandation helpers</div>
+          <div class="recommend-copy">La recherche s’adapte maintenant selon ton volume, tes contraintes et le besoin de véhicule. </div>
+          <div class="kpis">
+            <div class="kpi"><div class="kpi-label">Volume</div><div class="kpi-value">${e.volume} m³</div></div>
+            <div class="kpi"><div class="kpi-label">Helpers</div><div class="kpi-value">${e.helpers}</div></div>
+            <div class="kpi"><div class="kpi-label">Camion</div><div class="kpi-value">${e.truck}</div></div>
+            <div class="kpi"><div class="kpi-label">Budget</div><div class="kpi-value">${e.total} €</div></div>
+          </div>
+          <div class="chip-row" id="chipRowReco">${[...new Set([...e.tags,'texte simple','classique','urgent','week-end','piano','monte-meuble'])].map((tag,i)=>`<span class="chip${i<e.tags.length?' active':''}" data-tag="${tag}">${tag}</span>`).join('')}</div>
+          </div>`;
+      setTimeout(() => { document.querySelectorAll('#chipRowReco .chip').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('active'))); }, 0);
+    }
+
+    function closeModal() {
+      els.adModal.classList.remove('open');
+      els.adModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    function showStep(step) {
+      state.step = step;
+      els.stepTitle.textContent = `Étape ${step}/2`;
+      els.step1.hidden = step !== 1;
+      els.step2.hidden = step !== 2;
+    }
+
+    function syncForm() {
+      state.form.start = els.startInput.value.trim();
+      state.form.end = els.endInput.value.trim();
+      state.form.floor = els.floorInput.value.trim();
+      state.form.elevator = els.elevatorInput.value;
+      state.form.needTruck = els.needTruckInput.value;
+      state.form.fragile = els.fragileInput.value;
+      state.form.desc = els.descInput.value.trim();
+    }
+
+    function renderMatchingCard(est) {
+      els.matchingCard.innerHTML = `
+        <div class="recommend-title">Groupe de helpers recommandé</div>
+        <div class="recommend-copy">Le matching est ajusté automatiquement selon les informations que tu as déclarées, notamment le volume, l’étage, l’ascenseur, les objets fragiles et le besoin de camion. </div>
+        <div class="kpis">
+          <div class="kpi"><div class="kpi-label">Helpers</div><div class="kpi-value">${est.helpers}</div></div>
+          <div class="kpi"><div class="kpi-label">Mission</div><div class="kpi-value">${est.level}</div></div>
+          <div class="kpi"><div class="kpi-label">Véhicule</div><div class="kpi-value">${est.truck}</div></div>
+          <div class="kpi"><div class="kpi-label">Recherche</div><div class="kpi-value">Ciblée</div></div>
+        </div>
+        <div class="chip-row">${est.tags.map(tag => `<span class="chip">${tag}</span>`).join('')}</div>
+      `;
+    }
+
+    function calculateAndShow() {
+      syncForm();
+      if (!state.form.start || !state.form.end || !state.items.length) {
+        alert('Merci de renseigner au moins les adresses et un meuble.');
+        return;
+      }
+      const est = computeEstimate();
+      state.lastEstimate = est;
+      els.mapStart.textContent = state.form.start;
+      els.mapEnd.textContent = state.form.end;
+      els.summaryVolume.textContent = `${est.volume} m³`;
+      els.summaryTruck.textContent = est.truck;
+      els.summaryHelpers.textContent = `${est.helpers} personnes`;
+      els.summaryLevel.textContent = est.level;
+      els.summaryPrice.textContent = `${est.total} €`;
+      renderMatchingCard(est);
+      renderClientRecommendationPreview();
+      showStep(2);
+    }
+
+    function quickEstimateFromText() {
+      const count = parseInt((els.quickFurnitureCount.value || '0').trim(), 10) || 0;
+      const text = (els.quickRequestText.value || '').toLowerCase();
+      if (!count && !text) {
+        alert('Renseigne au moins un nombre de meubles ou une description.');
+        return;
+      }
+      let volume = count * 1.4;
+      if (text.includes('canapé')) volume += 2.2;
+      if (text.includes('lit')) volume += 1.8;
+      if (text.includes('frigo')) volume += 1.6;
+      if (text.includes('carton')) volume += 1.2;
+      const needsTruck = text.includes('camion') || volume > 10;
+      let helpers = volume > 16 ? 3 : 2;
+      if (text.includes('sans ascenseur')) helpers += 1;
+      if (text.includes('fragile')) helpers += 1;
+      const total = Math.round(40 + volume * 15 + Math.max(0, helpers - 2) * 18 + (text.includes('sans ascenseur') ? 20 : 0));
+      
+      state.lastEstimate = {
+        volume: Number(volume.toFixed(1)),
+        truck: needsTruck ? 'Camion 12m³+' : 'Camionnette',
+        helpers,
+        level: text.includes('fragile') || text.includes('sans ascenseur') ? 'Sensible' : 'Standard',
+        total,
+        tags: [needsTruck ? 'helper avec véhicule' : 'mission légère', text.includes('sans ascenseur') ? 'bon physique' : 'accès simple', text.includes('fragile') ? 'manutention soignée' : 'classique']
+      };
+      
+      renderClientRecommendationPreview();
+      showToast('Devis instantané généré ✓');
+      
+      if (!document.getElementById('dynamicPublishBtn')) {
+        const pb = document.createElement('button');
+        pb.id = 'dynamicPublishBtn';
+        pb.className = 'action-btn success-btn bounce publish-appear';
+        pb.type = 'button';
+        pb.style.marginTop = '14px';
+        pb.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg><span style="margin-left:8px">Publier l'annonce</span>`;
+        pb.addEventListener('click', () => {
+          showToast('🎉 Annonce créée avec succès !');
+          setTimeout(() => {
+            pb.remove();
+            els.quickFurnitureCount.value = '';
+            els.quickRequestText.value = '';
+            state.lastEstimate = null;
+            renderClientRecommendationPreview();
+          }, 2200);
+        });
+        els.quickEstimateBtn.insertAdjacentElement('afterend', pb);
+        attachBounce();
+      }
+    }
+
+    function showToast(message) {
+      els.toast.textContent = message;
+      els.toast.classList.add('show');
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2400);
+    }
+
+    // OUVERTURE / FERMETURE DE LA MODALE SCAN IA
+    if (els.scanIaBtn) els.scanIaBtn.addEventListener('click', () => {
+      els.scanIaHeroPopup.classList.add('open');
+      els.scanIaHeroPopup.setAttribute('aria-hidden', 'false');
+    });
+    
+    if (els.closeScanPopupBtn) els.closeScanPopupBtn.addEventListener('click', () => {
+      els.scanIaHeroPopup.classList.remove('open');
+      els.scanIaHeroPopup.setAttribute('aria-hidden', 'true');
+    });
+
+    els.loginBtn.addEventListener('click', enterApp);
+    els.signupBtn.addEventListener('click', enterApp);
+    els.guestBtn.addEventListener('click', enterApp);
+    els.roleButtons.forEach((btn) => btn.addEventListener('click', () => setRole(btn.dataset.role)));
+    els.tabItems.forEach((btn) => btn.addEventListener('click', () => { state.activeTab = btn.dataset.tab; renderMain(); }));
+    els.switchRoleBtn.addEventListener('click', switchRole);
+    els.closeModalBtn.addEventListener('click', closeModal);
+    els.addItemBtn.addEventListener('click', addItem);
+    els.toStep2Btn.addEventListener('click', calculateAndShow);
+    els.quickEstimateBtn.addEventListener('click', quickEstimateFromText);
+    els.publishBtn.addEventListener('click', () => { showToast('Annonce postée'); closeModal(); state.activeTab = 'home'; renderMain(); });
+    
+    if (els.backToMenuBtn) els.backToMenuBtn.addEventListener('click', () => { closeModal(); });
+    
+    els.adModal.addEventListener('click', (e) => { if (e.target === els.adModal) closeModal(); });
+
+    renderItems();
+    renderOffers();
+    renderEquip();
+    renderMain();
+    attachBounce();
+  </script>
+</body>
+</html>
